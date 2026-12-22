@@ -45,26 +45,26 @@
   </style>
 </head>
 <body>
-<header class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2 py-3 sm:gap-3 sm:px-4">
+<header class="sticky top-0 z-40 w-full max-w-[100vw] box-border overflow-x-clip border-b border-white/10 bg-ink/95 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-[100vw] box-border items-center justify-between gap-2 px-2 py-3 sm:gap-3 sm:px-4">
     <a href="#top" class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-      <img src="images/logotip.jpg" class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-accent sm:h-12 sm:w-12" alt="Логотип кафе">
+      <img src="images/logotip.jpg" class="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-accent sm:h-12 sm:w-12" alt="Логотип кафе">
       <span class="min-w-0"><b class="block truncate whitespace-nowrap font-display text-sm sm:text-base">Кафе «На Въезде»</b><small class="muted whitespace-nowrap">Колодищи-2 (Полигон)</small></span>
     </a>
     <nav class="hidden items-center gap-6 text-sm font-semibold md:flex"><a href="#menu" class="hover:text-accent">Меню</a><a href="#about" class="hover:text-accent">О нас</a><a href="#contacts" class="hover:text-accent">Контакты</a></nav>
     <div class="flex shrink-0 items-center gap-2">
       <a href="tel:+375296944404" class="hidden text-sm font-bold text-white sm:block">+375 (29) 69-44-404</a>
-      <button class="btn relative whitespace-nowrap !px-2 !py-2 text-sm sm:!px-3" onclick="openCart()">Корзина <span id="cartBadge" class="ml-1 rounded-full bg-white px-2 py-0.5 text-xs text-ink">0 · 0 BYN</span></button>
+      <button class="btn relative whitespace-nowrap !px-1.5 !py-1.5 text-xs sm:!px-3 sm:text-sm" onclick="openCart()">Корзина <span id="cartBadge" class="ml-1 rounded-full bg-white px-2 py-0.5 text-xs text-ink">0 · 0 BYN</span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <section class="mx-auto grid w-full max-w-full box-border items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-24">
-    <div class="min-w-0 w-full max-w-full box-border px-4">
+  <section class="mx-auto grid w-full max-w-[100vw] box-border items-center gap-10 overflow-x-clip px-4 py-14 md:grid-cols-2 md:py-24">
+    <div class="min-w-0 w-full box-border" style="max-width: calc(100vw - 32px);">
       <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">Стрит-фуд с характером</div>
-      <h1 class="font-display !text-2xl max-w-full font-black leading-snug sm:text-4xl lg:text-6xl break-words" style="white-space: normal !important; overflow-wrap: anywhere; word-break: normal;">Авторские рецепты, приготовленные с душой — <span class="text-accent">в 5 минутах от Уручья</span></h1>
-      <p class="mt-6 !text-sm max-w-full max-w-xl leading-relaxed text-zinc-300 sm:text-lg break-words" style="white-space: normal !important; overflow-wrap: anywhere; word-break: normal;">Сочная шаурма, крафтовые бургеры и свежий кофе в Колодищах-2. Оформи предзаказ онлайн и забери горячим без очереди!</p>
+      <h1 class="font-display text-2xl font-black leading-tight sm:text-4xl lg:text-6xl break-words">Авторские рецепты, приготовленные с душой — <span class="text-accent">в 5 минутах от Уручья</span></h1>
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-lg break-words">Сочная шаурма, крафтовые бургеры и свежий кофе в Колодищах-2. Оформи предзаказ онлайн и забери горячим без очереди!</p>
       <div class="mt-8 flex flex-wrap gap-3"><a class="btn" href="#menu">Выбрать в меню</a><a class="ghost" href="tel:+375296944404">Позвонить</a></div>
       <p class="mt-5 text-sm muted">Ежедневно · 09:00–21:00</p>
     </div>
