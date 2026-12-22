@@ -14,7 +14,7 @@
     tailwind.config = { theme: { extend: { colors: { ink:'#121212', panel:'#1E1E1E', accent:'#FF5E1A' }, fontFamily: { sans:['Inter','sans-serif'], display:['Montserrat','sans-serif'] } } } };
   </script>
   <style>
-    html{scroll-behavior:smooth} body{background:#121212;color:#f8fafc;font-family:Inter,sans-serif}
+    html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden} body{max-width:100%;overflow-x:hidden;background:#121212;color:#f8fafc;font-family:Inter,sans-serif} main{max-width:100%;overflow-x:hidden}
     .food-card{background:#1e1e1e;border:1px solid #303030;border-radius:1.1rem;overflow:hidden;transition:.2s}
     .food-card:hover{transform:translateY(-3px);border-color:#555}
     .btn{background:#ff5e1a;color:white;font-weight:800;border-radius:.8rem;padding:.8rem 1rem;transition:.18s}
@@ -46,15 +46,15 @@
 </head>
 <body>
 <header class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-    <a href="#top" class="flex min-w-0 items-center gap-3">
-      <img src="images/logotip.jpg" class="h-12 w-12 rounded-full object-cover ring-2 ring-accent" alt="Логотип кафе">
-      <span class="min-w-0"><b class="block truncate font-display text-sm sm:text-base">Кафе «На Въезде»</b><small class="muted">Колодищи-2 (Полигон)</small></span>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2 py-3 sm:gap-3 sm:px-4">
+    <a href="#top" class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+      <img src="images/logotip.jpg" class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-accent sm:h-12 sm:w-12" alt="Логотип кафе">
+      <span class="min-w-0"><b class="block truncate whitespace-nowrap font-display text-sm sm:text-base">Кафе «На Въезде»</b><small class="muted whitespace-nowrap">Колодищи-2 (Полигон)</small></span>
     </a>
     <nav class="hidden items-center gap-6 text-sm font-semibold md:flex"><a href="#menu" class="hover:text-accent">Меню</a><a href="#about" class="hover:text-accent">О нас</a><a href="#contacts" class="hover:text-accent">Контакты</a></nav>
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <a href="tel:+375296944404" class="hidden text-sm font-bold text-white sm:block">+375 (29) 69-44-404</a>
-      <button class="btn relative !px-3 !py-2 text-sm" onclick="openCart()">Корзина <span id="cartBadge" class="ml-1 rounded-full bg-white px-2 py-0.5 text-xs text-ink">0 · 0 BYN</span></button>
+      <button class="btn relative whitespace-nowrap !px-2 !py-2 text-sm sm:!px-3" onclick="openCart()">Корзина <span id="cartBadge" class="ml-1 rounded-full bg-white px-2 py-0.5 text-xs text-ink">0 · 0 BYN</span></button>
     </div>
   </div>
 </header>
