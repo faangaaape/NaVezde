@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Кафе «На Въезде» — предзаказ стрит-фуда</title>
+  <meta name="description" content="Шаурма, крафтовые бургеры, гёзлеме и хот-доги в Колодищах-2. Оформите предзаказ онлайн.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink:'#121212', panel:'#1E1E1E', accent:'#FF5E1A' }, fontFamily: { sans:['Inter','sans-serif'], display:['Montserrat','sans-serif'] } } } };
+  </script>
+  <style>
+    html{scroll-behavior:smooth} body{background:#121212;color:#f8fafc;font-family:Inter,sans-serif}
+    .food-card{background:#1e1e1e;border:1px solid #303030;border-radius:1.1rem;overflow:hidden;transition:.2s}
+    .food-card:hover{transform:translateY(-3px);border-color:#555}
+    .btn{background:#ff5e1a;color:white;font-weight:800;border-radius:.8rem;padding:.8rem 1rem;transition:.18s}
+    .btn:hover{background:#e94c0c}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .ghost{border:1px solid #444;border-radius:.8rem;padding:.7rem 1rem;font-weight:700}
+    .tab{white-space:nowrap;border:1px solid #3a3a3a;padding:.65rem 1rem;border-radius:999px;color:#bbb}
+    .tab.active{background:#ff5e1a;color:white;border-color:#ff5e1a}
+    .field{width:100%;background:#292929;border:1px solid #444;border-radius:.7rem;padding:.8rem;color:white;outline:none}
+    .field:focus{border-color:#ff5e1a}.overlay{background:#000a;backdrop-filter:blur(4px)}
+    .drawer{transform:translateX(105%);transition:transform .25s ease}.drawer.open{transform:translateX(0)}
+    .qty button:not(.btn){width:2rem;height:2rem;border-radius:.55rem;background:#333;font-weight:900}.qty button:not(.btn):hover{background:#ff5e1a}.qty .btn{white-space:nowrap}
+    .muted{color:#aaa}
+    .category-header{display:grid;grid-template-columns:1fr;gap:1.15rem;overflow:hidden;border:1px solid #353535;border-radius:1.35rem;background:#1e1e1e;padding:1.15rem;box-shadow:0 18px 45px rgba(0,0,0,.24)}
+    .category-header-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:.25rem .15rem}
+    .category-header-title{font-family:Montserrat,sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:900;line-height:1.05;letter-spacing:-.035em;text-transform:uppercase}
+    .category-header-desc{max-width:38rem;margin-top:.8rem;color:#b8b8b8;font-size:.95rem;line-height:1.65}
+    .category-count{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;margin-top:1.15rem;border:1px solid #454545;border-radius:999px;background:#292929;padding:.45rem .8rem;color:#e5e5e5;font-size:.78rem;font-weight:800}
+    .category-header-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:1rem;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+    .category-header-photo.shawarma-photo{object-position:center 85%}
+    @media(min-width:768px){.category-header{grid-template-columns:minmax(0,3fr) minmax(260px,2fr);align-items:stretch;gap:1.5rem;padding:1.25rem}.category-header-copy{padding:1.25rem}.category-header-photo{height:320px;aspect-ratio:4/5;max-height:340px}}
+    .hero-photo-wrap{position:relative;isolation:isolate;overflow:hidden;min-height:380px;aspect-ratio:4/3;border-radius:1.75rem;background:#1b1b1b;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+    .hero-photo-wrap .hero-blur{position:absolute;inset:-1.5rem;width:calc(100% + 3rem);height:calc(100% + 3rem);object-fit:cover;filter:blur(25px) brightness(.48);transform:scale(1.08);z-index:-1}
+    .hero-photo-wrap .hero-photo{position:relative;width:100%;height:100%;min-height:380px;object-fit:contain;object-position:center;padding:1rem;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+    @media(max-width:639px){.hero-photo-wrap{min-height:340px}.hero-photo-wrap .hero-photo{min-height:340px}}
+    .menu-item{background:#1e1e1e;border:1px solid #303030;border-radius:1rem;padding:1rem;min-width:0}
+    .menu-item:hover{border-color:#555}
+    .extra-pill{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:#1e1e1e;border:1px solid #303030;border-radius:.9rem;padding:.8rem 1rem}
+  </style>
+</head>
+<body>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-ink/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+    <a href="#top" class="flex min-w-0 items-center gap-3">
+      <img src="images/logotip.jpg" class="h-12 w-12 rounded-full object-cover ring-2 ring-accent" alt="Логотип кафе">
+      <span class="min-w-0"><b class="block truncate font-display text-sm sm:text-base">Кафе «На Въезде»</b><small class="muted">Колодищи-2 (Полигон)</small></span>
+    </a>
+    <nav class="hidden items-center gap-6 text-sm font-semibold md:flex"><a href="#menu" class="hover:text-accent">Меню</a><a href="#about" class="hover:text-accent">О нас</a><a href="#contacts" class="hover:text-accent">Контакты</a></nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+375296944404" class="hidden text-sm font-bold text-white sm:block">+375 (29) 69-44-404</a>
+      <button class="btn relative !px-3 !py-2 text-sm" onclick="openCart()">Корзина <span id="cartBadge" class="ml-1 rounded-full bg-white px-2 py-0.5 text-xs text-ink">0 · 0 BYN</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-24">
+    <div>
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">Стрит-фуд с характером</div>
+      <h1 class="font-display text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">Авторские рецепты, приготовленные с душой — <span class="text-accent">в 5 минутах от Уручья</span></h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">Сочная шаурма, крафтовые бургеры и свежий кофе в Колодищах-2. Оформи предзаказ онлайн и забери горячим без очереди!</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a class="btn" href="#menu">Выбрать в меню</a><a class="ghost" href="tel:+375296944404">Позвонить</a></div>
+      <p class="mt-5 text-sm muted">Ежедневно · 09:00–21:00</p>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-3 rounded-3xl bg-accent/20 blur-2xl"></div>
+      <div class="hero-photo-wrap">
+        <img src="images/glavno.jpg" alt="" aria-hidden="true" class="hero-blur">
+        <img src="images/glavno.jpg" alt="Главное фото кафе На Въезде" class="hero-photo object-center">
+        <div class="absolute bottom-4 left-4 z-10 rounded-xl border border-white/10 bg-black/75 px-4 py-3 shadow-lg backdrop-blur-sm"><b>Готовим с душой</b><p class="text-xs text-zinc-300">Забирай горячим без очереди</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="mx-auto max-w-7xl px-4 py-12">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p class="mb-2 text-sm font-bold uppercase tracking-widest text-accent">Выбирай любимое</p><h2 class="font-display text-3xl font-black sm:text-4xl">Наше меню</h2></div><p class="muted text-sm">Цены указаны в BYN</p></div>
+    <div id="tabs" class="mb-7 flex gap-2 overflow-x-auto pb-2"></div>
+    <div id="products" class="space-y-5"></div>
+  </section>
+
+  <section id="about" class="border-y border-white/5 bg-[#171717] py-16">
+    <div class="mx-auto max-w-7xl px-4"><p class="mb-2 text-sm font-bold uppercase tracking-widest text-accent">Почему мы</p><h2 class="mb-8 font-display text-3xl font-black">О нас</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-white/10 bg-panel p-6"><div class="mb-4 text-3xl">🔥</div><h3 class="mb-2 text-lg font-extrabold">Авторские рецепты</h3><p class="muted">Готовим с душой, смело сочетаем вкусы и не экономим на начинке.</p></article>
+        <article class="rounded-2xl border border-white/10 bg-panel p-6"><div class="mb-4 text-3xl">📍</div><h3 class="mb-2 text-lg font-extrabold">Удобное расположение</h3><p class="muted">Колодищи-2 (Полигон), всего 5 минут от Уручья и Военного городка.</p></article>
+        <article class="rounded-2xl border border-white/10 bg-panel p-6"><div class="mb-4 text-3xl">⚡</div><h3 class="mb-2 text-lg font-extrabold">Предзаказ ко времени</h3><p class="muted">Закажи заранее — приготовим к выбранному времени, чтобы не ждать.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts" class="mx-auto max-w-7xl px-4 py-12">
+  <div class="grid gap-8 md:grid-cols-2"><div><h2 class="mb-3 font-display text-2xl font-black">Кафе «На Въезде»</h2><p class="muted">Колодищи-2 (Полигон), 5 мин от Уручья и Военного городка</p></div>
+  <div class="grid gap-2 text-sm"><p><b>Время работы:</b> ежедневно с 09:00 до 21:00</p><p><b>Телефон и Viber:</b> +375 (29) 69-44-404</p><div class="mt-2 flex flex-wrap gap-3"><a class="btn" href="tel:+375296944404">Позвонить</a><a class="ghost" href="viber://chat?number=%2B375296944404">Написать в Viber</a></div></div></div>
+  <div class="mt-10 border-t border-white/10 pt-5 text-xs muted">© <span id="year"></span> Кафе «На Въезде». С любовью к стрит-фуду.</div>
+</footer>
+
+<div id="cartOverlay" class="overlay fixed inset-0 z-50 hidden" onclick="closeCart()"></div>
+<aside id="cartDrawer" class="drawer fixed right-0 top-0 z-[60] flex h-full w-full max-w-lg flex-col border-l border-white/10 bg-[#181818] shadow-2xl">
+  <div class="flex items-center justify-between border-b border-white/10 p-5"><div><h2 class="font-display text-xl font-black">Предзаказ</h2><p class="text-xs muted">Проверьте состав заказа</p></div><button class="ghost" onclick="closeCart()">Закрыть ✕</button></div>
+  <div id="cartItems" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
+  <div class="border-t border-white/10 p-5">
+    <div class="mb-3 flex justify-between text-lg font-extrabold"><span>Итого</span><span id="cartTotal">0.00 BYN</span></div>
+    <p class="mb-4 text-xs muted">Оплата при получении на кассе (наличными или картой).</p>
+    <form id="orderForm" class="space-y-3">
+      <input class="field" name="name" placeholder="Ваше имя" required maxlength="80">
+      <input class="field" name="phone" placeholder="+375 (__) ___-__-__" required inputmode="tel" autocomplete="tel">
+      <div><label class="mb-2 block text-sm font-bold">Когда забрать?</label><select class="field" name="pickup" id="pickup"><option value="Как можно быстрее (10–15 мин)">Как можно быстрее (10–15 мин)</option><option value="Ко времени">Ко времени</option></select></div>
+      <input class="field hidden" type="time" name="time" id="pickupTime">
+      <textarea class="field" name="comment" rows="2" placeholder="Комментарий к заказу (необязательно)" maxlength="500"></textarea>
+      <button class="btn w-full" id="submitOrder" type="submit">Отправить предзаказ</button>
+      <p class="text-center text-[11px] muted">Отправляя заказ, вы подтверждаете его состав и сумму.</p>
+    </form>
+  </div>
+</aside>
+<div id="toast" class="fixed bottom-5 left-1/2 z-[80] hidden -translate-x-1/2 rounded-xl border border-green-500/40 bg-[#183323] px-5 py-3 text-center font-bold shadow-xl">Спасибо! Ваш заказ принят, начинаем готовить</div>
+
+<script>
+// ВСТАВЬТЕ СЮДА НОВЫЙ токен бота, созданный через @BotFather.
+ // Важно: токен в браузерном коде виден всем посетителям сайта.
+const TELEGRAM_BOT_TOKEN = '9164972137:AAGRUGPzCsT26MQ2W1Zks9AwopFS73CEg3o';
+const TELEGRAM_CHAT_ID = '-5480145050';
+
+const categories = ['Шаурма','Бургеры','Гёзлеме','Хот-доги','Фритюр','Кофе','Не кофе','Допы к шаурме'];
+const categoryBanners = {
+ 'Шаурма':'images/brusnika.jpg',
+ 'Бургеры':'images/burger.jpg',
+ 'Гёзлеме':'images/gezleme.jpg',
+ 'Хот-доги':'images/hotdog.jpg',
+ 'Фритюр':'images/lev.jpg',
+ 'Кофе':'images/coffe.jpg',
+ 'Не кофе':'images/mohito.jpg'
+};
+const categoryDescriptions = {
+ 'Шаурма':'Сочная курица, свежие овощи и авторские соусы в лаваше. Выбирай классические сочетания или фирменные варианты кафе.',
+ 'Бургеры':'Сочные котлеты, расплавленный сыр и яркие соусы в мягкой булочке. В меню — сытные сочетания с характером.',
+ 'Гёзлеме':'Тонкий поджаренный лаваш с тянущейся моцареллой, томатной пастой и зеленью. Можно выбрать вариант с куриным мясом.',
+ 'Хот-доги':'Горячие булочки с сочными колбасками, хрустящими добавками и любимыми соусами. Просто, сочно и сытно.',
+ 'Фритюр':'Хрустящие закуски для перекуса или дополнения к основному блюду: картофель, наггетсы, крылышки и многое другое.',
+ 'Кофе':'Классические кофейные напитки — от крепкого эспрессо до нежного рафа и освежающих холодных вариантов.',
+ 'Не кофе':'Горячие и холодные напитки на любой вкус: чай, какао, матча, коктейли и освежающие лимонады.'
+};
+
+const P=[];
+function add(cat,name,desc,variants,img,type){P.push({id:P.length,cat,name,desc,variants,img,type});}
+const S='Лаваш, мясо курицы, капуста, помидор, огурец маринованный, соус чесночный';
+const shaw=[ 
+['Классическая',10.5,12.5,350,450,S],['Сырная',12.5,14.5,410,510,'Лаваш, курица, копчёная моцарелла, капуста, помидор, маринованный огурец, сырный и чесночный соусы'],
+['Венгерская',12.5,14.5,420,520,'Лаваш, курица, лечо, капуста, помидор, маринованный огурец, чесночный соус'],
+['Фитнес',12.5,14.5,350,450,'Лаваш, курица, салат Айсберг, помидор, свежий огурец, соевый соус, греческий йогурт'],
+['Охотничья',13.5,15.5,410,510,'Лаваш, курица, охотничья колбаска, капуста, помидор, маринованный огурец, жареный лук, чесночный соус, барбекю'],
+['Беларуская з дранікамі (авторская)',13.5,15.5,420,520,'Лаваш, курица, драники, карамелизированный лук, капуста, помидор, маринованный огурец, сметана, чесночный соус','images/dranik.jpg'],
+['Мексиканская (авторская)',13.5,15.5,410,510,'Лаваш, курица, острые начос, капуста, помидор, свежий огурец, кукуруза, чесночный и острый кисло-сладкий соусы'],
+['Вишнёвка (авторская)',13.5,15.5,380,480,'Лаваш, курица, капуста, помидор, свежий огурец, вишня, чесночный соус, вишнёвый джем','images/brusnika.jpg'],
+['Полигоновская (авторская)',13.5,15.5,410,510,'Лаваш, курица, говяжья тушёнка, капуста, помидор, маринованный огурец, карамелизированный лук, чесночный и горчичный соусы','images/lev.jpg'],
+['Цезарь',13.5,15.5,380,480,'Лаваш, курица, Айсберг, помидор, сыр, яйцо, гренки, соус Цезарь'],
+['Американская',13.5,15.5,410,510,'Лаваш, курица, капуста, помидор, маринованный огурец, картофель фри, чесночный и бургер соусы'],
+['Пан Бекон',13.5,15.5,410,510,'Лаваш, курица, капуста, помидор, маринованный огурец, бекон, маринованный лук, чесночный соус, барбекю'],
+['Лисья (авторская)',15.5,17.5,420,520,'Лаваш, курица, жареные лисички, капуста, помидор, маринованный огурец, жареный лук, чесночный и грибной соусы','images/oreh.jpg'],
+['Шаурма на тарелке',15.5,null,450,null,'Курица, картофель фри, капуста, помидор, свежий огурец, чесночный соус'],
+['Спартанская (авторская)',26.5,null,520,null,'Курица, охотничьи колбаски, бекон, маринованный лук, горчица, барбекю, чесночный соус, корнишоны','images/lev.jpg'],
+['Советско-корейская',11.5,13.5,410,510,'Курица, капуста, маринованный огурец, томат, корейская морковь, чесночный соус'],
+['Креветка с апельсином',13.5,15.5,380,480,'Жареная креветка, Айсберг, свежий огурец, томат, апельсин, терияки, чесночный соус, кунжут'],
+['Норвежская',15.5,17.5,350,450,'Слабосолёная сёмга, Айсберг, томат, свежий огурец, крем-чиз, чесночный и кунжутно-ореховый соусы','images/forel.jpg']
+];
+shaw.forEach(x=>add('Шаурма',x[0],x[5],x[2]?[{label:'Маленькая',price:x[1],weight:x[3]},{label:'Большая',price:x[2],weight:x[4]}]:[{label:'Стандарт',price:x[1],weight:x[3]}],x[6]||null,'shawarma'));
+[
+['Чизбургер',16,'Котлета говядина/свинина, томат, маринованный огурец, Айсберг, чеддер, кетчуп, сырный соус'],
+['Двойной чизбургер',20,'Двойная котлета говядина/свинина, томат, маринованный огурец, Айсберг, чеддер, кетчуп, сырный соус'],
+['Чикаго Булз',18,'Котлета говядина/свинина, томат, маринованный огурец, бекон, жареный лук, чеддер, барбекю, гриль'],
+['Тутэйшы',17,'Котлета говядина/свинина, томат, маринованный огурец, драник, карамелизированный лук, чеддер, чесночный соус','images/dranik.jpg'],
+['Охотник на лисиц',19,'Котлета говядина/свинина, томат, маринованный огурец, жареные лисички, жареный лук, чеддер, грибной и чесночный соусы'],
+['Бургер Тайский',18,'Котлета говядина/свинина, томат, свежий огурец, жареный ананас, чеддер, ананасовый соус, острая шрирача']
+].forEach(x=>add('Бургеры',x[0],x[2],[{label:'Стандарт',price:x[1]}],x[3]||null,'burger'));
+add('Гёзлеме','Сырное','Лаваш, авторская томатная паста, моцарелла, зелень',[{label:'310 г',price:12,weight:310}],null,'gozleme');
+add('Гёзлеме','Сырное с мясом','Лаваш, авторская томатная паста, моцарелла, зелень, куриное мясо',[{label:'390 г',price:14,weight:390}],null,'gozleme');
+[
+['Классический',6,'Булочка, говяжья колбаска, маринованный огурец, кетчуп, горчица, карамелизированный лук'],
+['Сырный',8,'Булочка, говяжья колбаска, маринованный огурец, копчёная моцарелла, сырный соус, горчица'],
+['Бекон',8,'Булочка, говяжья колбаска, маринованный огурец, бекон, карамелизированный лук, горчица, барбекю'],
+['Французский',6,'Булочка, колбаска, кетчуп, горчица']
+].forEach(x=>add('Хот-доги',x[0],x[2],[{label:'Стандарт',price:x[1]}],null,'hotdog'));
+
+
+// Фритюр
+add('Фритюр','Картофель фри','Хрустящий картофель фри',[{label:'Стандарт',price:6},{label:'Большой',price:8}],null,'fry');
+add('Фритюр','Сырный фри','Картофель фри, сыр, карамелизированный лук, сырный соус',[{label:'Порция',price:13}],null,'fry');
+add('Фритюр','Охотничий фри','Картофель фри, карамелизированный лук, колбаски «Охотничьи», соус барбекю',[{label:'Порция',price:13}],null,'fry');
+add('Фритюр','Луковые кольца (5 шт.)','Хрустящие луковые кольца',[{label:'5 шт.',price:5}],null,'fry');
+add('Фритюр','Наггетсы','Куриные наггетсы',[{label:'5 шт.',price:6},{label:'7 шт.',price:8}],null,'fry');
+add('Фритюр','Куриные крылья','Куриные крылья, соус терияки, кунжут',[{label:'3 шт.',price:7},{label:'5 шт.',price:10}],null,'fry');
+add('Фритюр','Сырные палочки (5 шт.)','Сырные палочки в хрустящей панировке',[{label:'5 шт.',price:10}],null,'fry');
+add('Фритюр','Стрипсы','Хрустящие куриные стрипсы',[{label:'Порция',price:10}],null,'fry');
+add('Фритюр','Фритюр бокс','Картофель фри, луковые кольца, наггетсы, куриные крылья, 3 соуса',[{label:'Бокс',price:29}],null,'fry');
+add('Фритюр','Дранікі (3 шт.)','Драники, сметана',[{label:'3 шт.',price:8}],null,'fry');
+add('Фритюр','Пельмеши (12 шт.)','Пельмени, сметана или любой другой соус, карамелизированный лук',[{label:'12 шт.',price:7}],null,'fry');
+
+// Кофе — единое локальное фото для всех позиций категории.
+const coffeePhoto='images/coffe.jpg';
+add('Кофе','Эспрессо','Крепкий классический кофе',[{label:'Порция',price:5}],coffeePhoto,'coffee');
+add('Кофе','Американо','Классический американо',[{label:'180 мл',price:5},{label:'300 мл',price:5}],coffeePhoto,'coffee');
+add('Кофе','Капучино','Эспрессо с молоком и воздушной молочной пеной',[{label:'200 мл',price:5.5},{label:'300 мл',price:6.5},{label:'400 мл',price:7}],coffeePhoto,'coffee');
+add('Кофе','Латте','Эспрессо с молоком',[{label:'300 мл',price:6},{label:'400 мл',price:7}],coffeePhoto,'coffee');
+add('Кофе','Флет Уайт','Кофейный напиток с плотной молочной текстурой',[{label:'200 мл',price:6.5}],coffeePhoto,'coffee');
+add('Кофе','Раф','Нежный кофейный напиток со сливочной текстурой',[{label:'300 мл',price:7.5},{label:'400 мл',price:8}],coffeePhoto,'coffee');
+add('Кофе','Мокачино','Кофе с шоколадными нотами и молоком',[{label:'300 мл',price:7.5},{label:'400 мл',price:8.5}],coffeePhoto,'coffee');
+add('Кофе','Айс латте/капучино','Холодный кофейный напиток',[{label:'Стандарт',price:7.5},{label:'Большой',price:8}],coffeePhoto,'coffee');
+add('Кофе','Эспрессо-тоник','Освежающий напиток на основе эспрессо и тоника',[{label:'300 мл',price:7.5},{label:'400 мл',price:8}],coffeePhoto,'coffee');
+add('Кофе','Бамбл','Холодный кофейный напиток с апельсиновым соком',[{label:'300 мл',price:8}],coffeePhoto,'coffee');
+
+// Не кофе
+add('Не кофе','Чай','Чай на выбор',[{label:'Порция',price:4.5}],null,'drink');
+add('Не кофе','Какао','Какао',[{label:'300 мл',price:6}],null,'drink');
+add('Не кофе','Горячий шоколад','Горячий шоколад',[{label:'300 мл',price:7.5}],null,'drink');
+add('Не кофе','Матча латте','Матча с молоком',[{label:'300 мл',price:6.5}],null,'drink');
+add('Не кофе','Молочный коктейль','Молочный коктейль',[{label:'400 мл',price:7}],null,'drink');
+add('Не кофе','Лимонад в ассортименте','Освежающий лимонад',[{label:'400 мл',price:6}], 'images/mohito.jpg','drink');
+add('Не кофе','Лимонад с джус боулами','Лимонад с джус боулами',[{label:'Порция',price:8.5}],null,'drink');
+add('Не кофе','Взвары','Домашний взвар',[{label:'Порция',price:6.5}],null,'drink');
+add('Не кофе','Глинтвейн','Пряный горячий напиток',[{label:'200 мл',price:6},{label:'300 мл',price:8}],null,'drink');
+add('Не кофе','Растительное молоко','Дополнение к напитку',[{label:'Порция',price:2.5}],null,'drink');
+add('Не кофе','Безлактозное молоко','Дополнение к напитку',[{label:'Порция',price:2}],null,'drink');
+add('Не кофе','Сироп','Добавка к напитку',[{label:'Порция',price:1.5}],null,'drink');
+
+// Допы к шаурме
+add('Допы к шаурме','Мясо куриное','Дополнительная порция куриного мяса',[{label:'Порция',price:3.5}],null,'extra');
+add('Допы к шаурме','Моцарелла','Дополнительная порция моцареллы',[{label:'Порция',price:3}],null,'extra');
+add('Допы к шаурме','Бекон','Дополнительная порция бекона',[{label:'Порция',price:3}],null,'extra');
+add('Допы к шаурме','Охотничьи колбаски','Дополнительные охотничьи колбаски',[{label:'Порция',price:3}],null,'extra');
+add('Допы к шаурме','Огурец','Дополнительный огурец',[{label:'Порция',price:2}],null,'extra');
+add('Допы к шаурме','Помидор','Дополнительный помидор',[{label:'Порция',price:2}],null,'extra');
+add('Допы к шаурме','Кукуруза','Дополнительная кукуруза',[{label:'Порция',price:2}],null,'extra');
+add('Допы к шаурме','Халапеньо','Острый перец халапеньо',[{label:'Порция',price:2}],null,'extra');
+add('Допы к шаурме','Лук карамелизированный','Дополнительный карамелизированный лук',[{label:'Порция',price:2}],null,'extra');
+add('Допы к шаурме','Соус','Горчица, сырный, барбекю, терияки, Цезарь, фитнес, острая сальса, бургер или кетчуп',[{label:'Порция',price:1.5}],null,'extra');
+
+
+let active='Шаурма', cart={};
+const money=n=>Number(n).toFixed(2)+' BYN';
+const key=(id,v)=>id+'_'+v;
+function chosenCount(id){return Object.entries(cart).filter(([k])=>k.startsWith(id+'_')).reduce((a,[,v])=>a+v.qty,0)}
+function renderTabs(){document.getElementById('tabs').innerHTML=categories.map(c=>`<button class="tab ${c===active?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join('')}
+function renderProducts(){
+ const items=P.filter(p=>p.cat===active);
+ const root=document.getElementById('products');
+ if(active!=='Допы к шаурме'){
+  const banner=categoryBanners[active];
+  const description=categoryDescriptions[active];
+  root.innerHTML=`<section class="category-header">
+   <div class="category-header-copy">
+    <p class="mb-3 text-xs font-extrabold uppercase tracking-[.22em] text-orange-300">Кафе «На Въезде» · меню</p>
+    <h3 class="category-header-title">${active}</h3>
+    <p class="category-header-desc">${description}</p>
+    <span class="category-count"><span class="inline-block h-2 w-2 rounded-full bg-accent"></span>${items.length} ${items.length===1?'позиция':items.length<5?'позиции':'позиций'} в разделе</span>
+   </div>
+   <img src="${banner}" alt="${active}" class="category-header-photo ${active==='Шаурма'?'shawarma-photo':''}">
+  </section>`+
+  `<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">${items.map(p=>renderMenuItem(p)).join('')}</div>`;
+ } else {
+  root.innerHTML=`<section class="rounded-2xl border border-white/10 bg-[#191919] p-4 sm:p-5"><div class="mb-4"><p class="mb-1 text-xs font-extrabold uppercase tracking-[.2em] text-orange-300">Добавь к заказу</p><h3 class="font-display text-2xl font-black">Допы к шаурме</h3><p class="mt-1 text-sm muted">Небольшие дополнения к любимому вкусу</p></div><div class="grid grid-cols-1 gap-2 sm:grid-cols-2">${items.map(p=>renderExtraItem(p)).join('')}</div></section>`;
+ }
+}
+function renderMenuItem(p){
+ const selected=p.selected||0, v=p.variants[selected], q=cart[key(p.id,selected)]?.qty||0;
+ return `<article class="menu-item"><div class="flex h-full flex-col"><div class="flex-1"><div class="flex flex-wrap items-start justify-between gap-2"><h3 class="text-base font-extrabold leading-snug">${p.name}</h3><b id="price-${p.id}" class="whitespace-nowrap text-xl font-black text-white">${money(v.price)}</b></div><p class="mt-2 text-sm leading-relaxed text-zinc-400">${p.desc}</p></div><div class="mt-4 flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap gap-2">${p.variants.length>1?p.variants.map((z,i)=>`<button onclick="selectVariant(${p.id},${i})" id="size-${p.id}-${i}" class="size-choice rounded-lg border px-3 py-2 text-xs font-bold ${i===selected?'border-accent bg-accent/15 text-orange-300':'border-zinc-700 text-zinc-300'}">${z.label}${z.weight?' · '+z.weight+' г':''}</button>`).join(''):`<span class="rounded-lg bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-400">${v.label}${v.weight?' · '+v.weight+' г':''}</span>`}</div><div id="control-${p.id}" class="qty">${q?qtyControl(p.id,selected,q):`<button class="btn !px-4 !py-2 text-sm" onclick="changeQty(${p.id},${selected},1)">+ В заказ</button>`}</div></div></div></article>`;
+}
+function renderExtraItem(p){
+ const selected=p.selected||0,v=p.variants[selected],q=cart[key(p.id,selected)]?.qty||0;
+ return `<div class="extra-pill"><div class="min-w-0"><b class="block text-sm">${p.name}</b><span class="mt-1 block text-xs muted">${v.label} · <strong class="text-orange-300">${money(v.price)}</strong></span></div><div id="control-${p.id}" class="qty shrink-0">${q?qtyControl(p.id,selected,q):`<button class="btn !px-3 !py-2 text-xs" onclick="changeQty(${p.id},${selected},1)">+ В заказ</button>`}</div></div>`;
+}
+function qtyControl(id,i,q){return `<div class="flex items-center gap-2"><button onclick="changeQty(${id},${i},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},${i},1)">+</button></div>`}
+function setCategory(c){active=c;renderTabs();renderProducts()}
+function selectVariant(id,i){
+ const p=P[id];p.selected=i;
+ document.querySelectorAll(`[id^="size-${id}-"]`).forEach((b,j)=>{b.className='size-choice rounded-lg border px-3 py-2 text-xs font-bold '+(j===i?'border-accent bg-accent/15 text-orange-300':'border-zinc-700 text-zinc-300')});
+ const v=p.variants[i];const priceEl=document.getElementById('price-'+id);if(priceEl)priceEl.textContent=money(v.price);
+ const q=cart[key(id,i)]?.qty||0;document.getElementById('control-'+id).innerHTML=q?qtyControl(id,i,q):`<button class="btn !px-3 !py-2 text-sm" onclick="changeQty(${id},${i},1)">+ В заказ</button>`;
+}
+function changeQty(id,i,d){const k=key(id,i),p=P[id],v=p.variants[i];if(!cart[k]&&d>0)cart[k]={id,variant:i,qty:0};if(cart[k]){cart[k].qty+=d;if(cart[k].qty<=0)delete cart[k]}updateCart();if(active===p.cat)renderProducts()}
+function total(){return Object.values(cart).reduce((s,x)=>s+P[x.id].variants[x.variant].price*x.qty,0)}
+function updateCart(){
+ const count=Object.values(cart).reduce((s,x)=>s+x.qty,0);document.getElementById('cartBadge').textContent=count+' · '+total().toFixed(2)+' BYN';document.getElementById('cartTotal').textContent=money(total());
+ const entries=Object.values(cart);document.getElementById('cartItems').innerHTML=entries.length?entries.map(x=>{const p=P[x.id],v=p.variants[x.variant];return `<div class="rounded-xl border border-white/10 bg-panel p-3"><div class="flex justify-between gap-3"><div><b>${p.name}</b><p class="mt-1 text-xs muted">${v.label}${v.weight?' · '+v.weight+' г':''}</p><p class="mt-1 text-sm font-bold text-orange-300">${money(v.price*x.qty)}</p></div><div class="qty flex items-center gap-2">${qtyControl(x.id,x.variant,x.qty)}</div></div></div>`}).join(''):'<div class="py-12 text-center muted"><div class="mb-3 text-4xl">🛒</div>Корзина пока пуста. Добавьте что-нибудь вкусное!</div>';
+}
+function openCart(){document.getElementById('cartOverlay').classList.remove('hidden');document.getElementById('cartDrawer').classList.add('open');document.body.style.overflow='hidden';updateCart()}
+function closeCart(){document.getElementById('cartOverlay').classList.add('hidden');document.getElementById('cartDrawer').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('pickup').addEventListener('change',e=>document.getElementById('pickupTime').classList.toggle('hidden',e.target.value!=='Ко времени'));
+document.querySelector('[name=phone]').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);d=d.slice(0,9);let s='+375';if(d.length)s+=' ('+d.slice(0,2);if(d.length>=2)s+=')';if(d.length>2)s+=' '+d.slice(2,5);if(d.length>5)s+='-'+d.slice(5,7);if(d.length>7)s+='-'+d.slice(7,9);e.target.value=s});
+function escapeTelegramHtml(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+document.getElementById('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length){alert('Добавьте блюда в корзину.');return}
+ if(!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN==='PASTE_NEW_BOT_TOKEN_HERE'){
+  alert('Сначала укажите новый токен Telegram-бота в настройках файла index.html.');
+  return;
+ }
+ const f=new FormData(e.target), phone=String(f.get('phone')||'');
+ if(phone.replace(/\D/g,'').length!==12){alert('Проверьте номер телефона.');return}
+ const pickup=f.get('pickup')==='Ко времени'?'Ко времени: '+(f.get('time')||'время не выбрано'):f.get('pickup');
+ if(f.get('pickup')==='Ко времени'&&!f.get('time')){alert('Выберите время, когда забрать заказ.');return}
+ const itemLines=Object.values(cart).map((x,i)=>{
+  const p=P[x.id],v=p.variants[x.variant];
+  return `${i+1}. <b>${escapeTelegramHtml(p.name)}</b>\n   Размер: ${escapeTelegramHtml(v.label)}${v.weight?' · '+v.weight+' г':''}\n   Количество: ${x.qty}\n   Цена: ${money(v.price*x.qty)}`;
+ });
+ const name=escapeTelegramHtml(f.get('name'));
+ const comment=String(f.get('comment')||'').trim();
+ const receipt=[
+  '🍔 <b>НОВЫЙ ПРЕДЗАКАЗ — «НА ВЪЕЗДЕ»</b>',
+  '',
+  '👤 <b>Клиент:</b> '+name,
+  '📞 <b>Телефон:</b> '+escapeTelegramHtml(phone),
+  '🕒 <b>Готовность:</b> '+escapeTelegramHtml(pickup),
+  '',
+  '🧾 <b>СОСТАВ ЗАКАЗА</b>',
+  ...itemLines,
+  '',
+  '💰 <b>ИТОГО: '+money(total())+'</b>',
+  '',
+  '💬 <b>Комментарий:</b> '+(comment?escapeTelegramHtml(comment):'нет'),
+  '',
+  '💳 Оплата при получении на кассе (наличными или картой).'
+ ].join('\n');
+ const button=document.getElementById('submitOrder');
+ button.disabled=true;button.textContent='Отправляем…';
+ try{
+  const response=await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    chat_id:TELEGRAM_CHAT_ID,
+    text:receipt,
+    parse_mode:'HTML',
+    disable_web_page_preview:true
+   })
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.description||'Telegram не подтвердил отправку');
+  cart={};updateCart();e.target.reset();document.getElementById('pickupTime').classList.add('hidden');closeCart();
+  const toast=document.getElementById('toast');toast.classList.remove('hidden');setTimeout(()=>toast.classList.add('hidden'),5000);
+ }catch(err){
+  console.error('Telegram order send failed:',err);
+  alert('Не удалось отправить заказ в Telegram. Проверьте токен и доступность запроса из браузера либо позвоните: +375 (29) 69-44-404.');
+ }finally{
+  button.disabled=false;button.textContent='Отправить предзаказ';
+ }
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+renderTabs();renderProducts();updateCart();
+</script>
+</body>
+</html>
