@@ -43,6 +43,13 @@
     .menu-item:hover{border-color:#555}
     .extra-pill{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:#1e1e1e;border:1px solid #303030;border-radius:.9rem;padding:.8rem 1rem}
   </style>
+  <style>
+    @media (max-width: 767px) {
+      html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+      main section:first-of-type > div:first-child { width: calc(100vw - 32px) !important; max-width: calc(100vw - 32px) !important; }
+      main section:first-of-type h1, main section:first-of-type p { max-width: 100% !important; white-space: normal !important; overflow-wrap: break-word !important; }
+    }
+  </style>
 </head>
 <body>
 <header class="sticky top-0 z-40 w-full max-w-[100vw] box-border overflow-x-clip border-b border-white/10 bg-ink/95 backdrop-blur">
